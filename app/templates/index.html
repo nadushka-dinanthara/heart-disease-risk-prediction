@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Heart Disease Risk Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Heart Disease Risk Prediction</h1>
+
+        <h2>Demo Patients</h2>
+        <form method="POST">
+            <button name="demo_level" value="Low">Low Risk Demo</button>
+            <button name="demo_level" value="Medium">Medium Risk Demo</button>
+            <button name="demo_level" value="High">High Risk Demo</button>
+        </form>
+
+        <hr>
+
+        <form method="POST">
+            <!-- Normal user input -->
+            <label>Age: <input type="number" name="age" required></label>
+            <label>Sex (0=F,1=M): <input type="number" name="sex" min="0" max="1" required></label>
+            <label>CP (0-3): <input type="number" name="cp" min="0" max="3" required></label>
+            <label>Resting BP: <input type="number" name="trestbps" required></label>
+            <label>Cholesterol: <input type="number" name="chol" required></label>
+            <label>Fasting BS (0/1): <input type="number" name="fbs" min="0" max="1" required></label>
+            <label>Rest ECG (0-2): <input type="number" name="restecg" min="0" max="2" required></label>
+            <label>Max Heart Rate: <input type="number" name="thalach" required></label>
+            <label>Exercise Induced Angina (0/1): <input type="number" name="exang" min="0" max="1" required></label>
+            <label>Oldpeak: <input type="number" step="0.1" name="oldpeak" required></label>
+            <label>Slope (0-2): <input type="number" name="slope" min="0" max="2" required></label>
+            <label>CA (0-3): <input type="number" name="ca" min="0" max="3" required></label>
+            <label>Thal (1-3): <input type="number" name="thal" min="1" max="3" required></label>
+            <button type="submit">Predict Risk</button>
+        </form>
+
+        {% if risk_results %}
+            <h2>Results:</h2>
+            <ul>
+                {% for r in risk_results %}
+                    <li>Risk Score: {{ r.score }}, 
+                        Risk Level: <span class="{{ r.css_class }}">{{ r.level }}</span>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </div>
+</body>
+</html>
